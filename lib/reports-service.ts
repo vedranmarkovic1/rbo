@@ -1,8 +1,9 @@
-import { supabase } from "./supabase"
+import { createServerSupabaseClient } from "./supabase"
 import type { Report } from "@/types"
 
 export async function getReports(): Promise<Report[]> {
   try {
+    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase.from("reports").select("*").order("created_at", { ascending: false })
 
     if (error) {
@@ -19,6 +20,7 @@ export async function getReports(): Promise<Report[]> {
 
 export async function getReportById(id: string): Promise<Report | null> {
   try {
+    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase.from("reports").select("*").eq("id", id).single()
 
     if (error) {
@@ -39,6 +41,7 @@ export async function createReport(reportData: Omit<Report, "id" | "created_at" 
   report?: Report
 }> {
   try {
+    const supabase = createServerSupabaseClient()
     // Припремамо податке за слање - уклањамо undefined вредности
     const cleanData: any = {
       title: reportData.title,
@@ -85,6 +88,7 @@ export async function updateReport(
   report?: Report
 }> {
   try {
+    const supabase = createServerSupabaseClient()
     // Припремамо податке за ажурирање
     const cleanData: any = { ...reportData }
 
@@ -122,6 +126,7 @@ export async function deleteReport(id: string): Promise<{
   message: string
 }> {
   try {
+    const supabase = createServerSupabaseClient()
     const { error } = await supabase.from("reports").delete().eq("id", id)
 
     if (error) {

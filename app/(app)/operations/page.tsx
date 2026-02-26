@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -26,7 +26,7 @@ import { getUsers } from "@/lib/users-service"
 import type { User as UserType } from "@/types"
 import { useRouter, useSearchParams } from "next/navigation"
 
-export default function OperationsPage() {
+function OperationsPageInner() {
   const [searchTerm, setSearchTerm] = useState("")
   const [operations, setOperations] = useState<Operation[]>([])
   const [users, setUsers] = useState<UserType[]>([])
@@ -755,5 +755,13 @@ export default function OperationsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function OperationsPage() {
+  return (
+    <Suspense fallback={null}>
+      <OperationsPageInner />
+    </Suspense>
   )
 }
