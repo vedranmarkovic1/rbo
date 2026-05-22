@@ -14,7 +14,6 @@ import type { VehicleRecord } from "@/types"
 export default function VehiclesPage() {
   const [vehicles, setVehicles] = useState<VehicleRecord[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState("")
   const [statusFilter, setStatusFilter] = useState("all")
   const [wantedFilter, setWantedFilter] = useState("all")
@@ -25,18 +24,13 @@ export default function VehiclesPage() {
 
   const fetchVehicles = async () => {
     try {
-      setError(null)
       const response = await fetch("/api/vehicles")
       if (response.ok) {
         const data = await response.json()
         setVehicles(data)
-      } else {
-        const data = await response.json().catch(() => null)
-        setError(data?.error || "Грешка при учитавању возила")
       }
     } catch (error) {
       console.error("Error fetching vehicles:", error)
-      setError("Грешка при учитавању возила")
     } finally {
       setLoading(false)
     }
@@ -82,26 +76,6 @@ export default function VehiclesPage() {
         <div className="flex flex-col items-center gap-2">
            <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#003366] border-t-transparent"></div>
            <p className="text-sm font-black uppercase text-[#003366]">Учитавање возила...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4 text-center px-6">
-          <AlertTriangle className="h-10 w-10 text-red-600" />
-          <div>
-            <p className="text-sm font-black uppercase text-slate-900">Није могуће учитати регистар возила</p>
-            <p className="text-xs font-bold text-slate-600 mt-2">{error}</p>
-          </div>
-          <Button onClick={() => {
-            setLoading(true)
-            fetchVehicles()
-          }} className="bg-[#003366] hover:bg-[#002244] rounded-none uppercase text-[10px] font-black">
-            Покушај поново
-          </Button>
         </div>
       </div>
     )

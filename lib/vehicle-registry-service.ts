@@ -1,4 +1,8 @@
-import { createServerSupabaseClient } from "@/lib/supabase"
+import { createClient } from "@supabase/supabase-js"
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+const supabase = createClient(supabaseUrl, supabaseKey)
 
 export interface VehicleRecord {
   id: string
@@ -14,7 +18,6 @@ export interface VehicleRecord {
 }
 
 export async function getVehicles(): Promise<VehicleRecord[]> {
-  const supabase = createServerSupabaseClient()
   const { data, error } = await supabase
     .from("vehicle_registry")
     .select("*")
@@ -29,7 +32,6 @@ export async function getVehicles(): Promise<VehicleRecord[]> {
 }
 
 export async function getVehicleById(id: string): Promise<VehicleRecord | null> {
-  const supabase = createServerSupabaseClient()
   const { data, error } = await supabase.from("vehicle_registry").select("*").eq("id", id).single()
 
   if (error) {
@@ -43,7 +45,6 @@ export async function getVehicleById(id: string): Promise<VehicleRecord | null> 
 export async function createVehicle(
   vehicleData: Omit<VehicleRecord, "id" | "serial_number" | "created_at" | "updated_at">,
 ): Promise<VehicleRecord> {
-  const supabase = createServerSupabaseClient()
   // Get the next serial number
   const { data: lastVehicle } = await supabase
     .from("vehicle_registry")
@@ -78,7 +79,6 @@ export async function createVehicle(
 }
 
 export async function updateVehicle(id: string, vehicleData: Partial<VehicleRecord>): Promise<VehicleRecord> {
-  const supabase = createServerSupabaseClient()
   const { data, error } = await supabase
     .from("vehicle_registry")
     .update({
@@ -98,7 +98,6 @@ export async function updateVehicle(id: string, vehicleData: Partial<VehicleReco
 }
 
 export async function deleteVehicle(id: string): Promise<void> {
-  const supabase = createServerSupabaseClient()
   const { error } = await supabase.from("vehicle_registry").delete().eq("id", id)
 
   if (error) {

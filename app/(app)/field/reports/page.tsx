@@ -352,7 +352,7 @@ export default function FieldReportsPage() {
                 Назад на контролну таблу
               </Button>
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center shadow-md border-2 border-white/30">
-                <img src="/images/rbo-grb-final.png" alt="РБО Грб" className="w-12 h-12 print-color" />
+                <img src="/images/rbo-grb.svg" alt="РБО Грб" className="w-12 h-12 print-color" />
               </div>
               <div>
                 <h1 className="text-3xl font-bold tracking-tight">Теренски извештаји</h1>

@@ -1,4 +1,9 @@
-import { createServerSupabaseClient } from "@/lib/supabase"
+import { createClient } from "@supabase/supabase-js"
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+
+const supabase = createClient(supabaseUrl, supabaseKey)
 
 export type PersonRecord = {
   id: string
@@ -37,7 +42,6 @@ export type PersonFilters = {
 
 export async function getPersonRecords(filters: PersonFilters = {}) {
   try {
-    const supabase = createServerSupabaseClient()
     let query = supabase.from("persons_registry").select("*").order("last_name", { ascending: true })
 
     if (filters.search) {
@@ -78,7 +82,6 @@ export async function getPersonRecords(filters: PersonFilters = {}) {
 
 export async function getPersonRecord(id: string) {
   try {
-    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase.from("persons_registry").select("*").eq("id", id).single()
 
     if (error) {
@@ -95,7 +98,6 @@ export async function getPersonRecord(id: string) {
 
 export async function createPersonRecord(record: Omit<PersonRecord, "id" | "created_at" | "updated_at">) {
   try {
-    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase
       .from("persons_registry")
       .insert({
@@ -119,7 +121,6 @@ export async function createPersonRecord(record: Omit<PersonRecord, "id" | "crea
 
 export async function updatePersonRecord(id: string, record: Partial<PersonRecord>) {
   try {
-    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase
       .from("persons_registry")
       .update({
@@ -144,7 +145,6 @@ export async function updatePersonRecord(id: string, record: Partial<PersonRecor
 
 export async function deletePersonRecord(id: string) {
   try {
-    const supabase = createServerSupabaseClient()
     const { error } = await supabase.from("persons_registry").delete().eq("id", id)
 
     if (error) {
@@ -161,7 +161,6 @@ export async function deletePersonRecord(id: string) {
 
 export async function getPersonStats() {
   try {
-    const supabase = createServerSupabaseClient()
     const { data, error } = await supabase.from("persons_registry").select("gender, city, marital_status")
 
     if (error) {

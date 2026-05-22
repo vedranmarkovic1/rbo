@@ -59,7 +59,7 @@ export default function LoginPage() {
         <div className="relative z-10 flex flex-col items-center p-12 text-center">
           <div className="p-6 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 mb-8 shadow-2xl">
             <Image
-              src="/images/rbo-grb-final.png"
+              src="/images/rbo-grb.svg"
               alt="Грб РБО"
               width={160}
               height={160}
@@ -86,7 +86,7 @@ export default function LoginPage() {
         <div className="w-full max-w-[420px] z-10">
           {/* Mobile Header */}
           <div className="lg:hidden flex flex-col items-center mb-10">
-            <Image src="/images/rbo-grb-final.png" alt="Грб" width={80} height={80} className="mb-4" />
+            <Image src="/images/rbo-grb.svg" alt="Грб" width={80} height={80} className="mb-4" />
             <h2 className="text-xl font-bold text-slate-900 uppercase tracking-tight text-center">
               Ресор за безбедносне операције
             </h2>
